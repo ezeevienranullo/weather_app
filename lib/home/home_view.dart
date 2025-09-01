@@ -17,11 +17,11 @@ class HomeView extends StatelessWidget with $HomeView {
     return ViewModelBuilder<HomeViewModel>.reactive(
       viewModelBuilder: () => HomeViewModel(),
       onViewModelReady: (viewModel) {
-        viewModel.init();
+        viewModel.init(context);
       },
       builder: (context, viewModel, child) {
         return RefreshIndicator(
-          onRefresh: () => viewModel.fetchWeatherData(),
+          onRefresh: () => viewModel.fetchWeatherData(context),
           backgroundColor: Theme.of(context).primaryColorDark,
           color: Colors.white,
           child: Scaffold(
@@ -56,7 +56,7 @@ class HomeView extends StatelessWidget with $HomeView {
                                     textCapitalization:
                                         TextCapitalization.words,
                                     onFieldSubmitted: (_) =>
-                                        viewModel.submit(cityController.text),
+                                        viewModel.submit(cityController.text, context),
                                     decoration: buildInputDecoration(
                                       hintText: 'Enter city name',
                                       labelText: str_city_name,
@@ -232,7 +232,15 @@ class HomeView extends StatelessWidget with $HomeView {
                                         ),
                                       ],
                                     ),
-                                    SizedBox(height: 10),
+                                    SizedBox(height: 30),
+                                    Container(
+                                      alignment: Alignment.center,
+                                      child: Padding(
+                                        padding: EdgeInsets.symmetric(horizontal: 20),
+                                        child: viewModel.getWeatherIcon(viewModel
+                                            .weatherData['weather'][0]['main'])
+                                      ,),
+                                    )
                                   ],
                                 ],
                               ),

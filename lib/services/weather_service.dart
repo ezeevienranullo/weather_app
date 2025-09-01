@@ -20,12 +20,12 @@ class WeatherService with ListenableServiceMixin{
       );
       if(response.statusCode == 200){
         final data = jsonDecode(response.body);
-        return DefResponse(success: true, data:  data);
+        return DefResponse(success: true, data: data);
       }else{
-        return DefResponse(success: false, data:  str_something_went_wrong);
+        return DefResponse(success: false, message: response.body);
       }
     }catch(e){
-      return DefResponse(success: false, data: e.toString());
+      return DefResponse(success: false, message: e.toString());
     }
   }
 }
